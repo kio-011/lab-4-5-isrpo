@@ -1,4 +1,4 @@
-import unittest
+unittest
 import math
 import circle
 import triangle
@@ -16,6 +16,16 @@ class CircleTestCase(unittest.TestCase):
         """Тест периметра окружности с положительным радиусом"""
         res = circle.perimeter(3)
         self.assertAlmostEqual(res, 2 * math.pi * 3, places=5)
+    
+    def test_area_negative_radius_raises(self):
+        """Проверка, что площадь окружности с отрицательным радиусом вызывает ошибку"""
+        with self.assertRaises(ValueError):
+            circle.area(-1)
+    
+    def test_perimeter_negative_radius_raises(self):
+        """Проверка, что периметр окружности с отрицательным радиусом вызывает ошибку"""
+        with self.assertRaises(ValueError):
+            circle.perimeter(-5)
 
 
 class TriangleTestCase(unittest.TestCase):
@@ -28,7 +38,21 @@ class TriangleTestCase(unittest.TestCase):
         """Тест периметра равностороннего треугольника"""
         res = triangle.perimeter(5, 5, 5)
         self.assertEqual(res, 15)
+    
+    def test_area_negative_sides_raises(self):
+        """Проверка, что площадь треугольника с отрицательными сторонами вызывает ошибку"""
+        with self.assertRaises(ValueError):
+            triangle.area(-3, 4, 5)
+    
+    def test_perimeter_negative_sides_raises(self):
+        """Проверка, что периметр треугольника с отрицательными сторонами вызывает ошибку"""
+        with self.assertRaises(ValueError):
+            triangle.perimeter(3, -4, 5)
 
+    def test_perimeter_negative_sides_raises(self):
+        """Проверка, что периметр треугольника с отрицательными сторонами вызывает ошибку"""
+        with self.assertRaises(ValueError):
+            triangle.perimeter(3, 4, -5)
 
 class RectangleTestCase(unittest.TestCase):
     def test_area_standard(self):
@@ -40,6 +64,16 @@ class RectangleTestCase(unittest.TestCase):
         """Тест периметра прямоугольника со стандартными размерами"""
         res = rectangle.perimeter(3, 7)
         self.assertEqual(res, 20)
+    
+    def test_area_negative_sides_raises(self):
+        """Проверка, что площадь прямоугольника с отрицательными сторонами вызывает ошибку"""
+        with self.assertRaises(ValueError):
+            rectangle.area(-5, 10)
+    
+    def test_perimeter_negative_sides_raises(self):
+        """Проверка, что периметр прямоугольника с отрицательными сторонами вызывает ошибку"""
+        with self.assertRaises(ValueError):
+            rectangle.perimeter(3, -7)
 
 
 class SquareTestCase(unittest.TestCase):
@@ -52,5 +86,13 @@ class SquareTestCase(unittest.TestCase):
         """Тест периметра квадрата с положительной стороной"""
         res = square.perimeter(5)
         self.assertEqual(res, 20)
-
-
+    
+    def test_area_negative_side_raises(self):
+        """Проверка, что площадь квадрата с отрицательной стороной вызывает ошибку"""
+        with self.assertRaises(ValueError):
+            square.area(-4)
+    
+    def test_perimeter_negative_side_raises(self):
+        """Проверка, что периметр квадрата с отрицательной стороной вызывает ошибку"""
+        with self.assertRaises(ValueError):
+            square.perimeter(-5)
