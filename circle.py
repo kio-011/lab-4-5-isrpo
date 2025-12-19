@@ -10,7 +10,10 @@ def area(r):
     Возвращаемое значение:
         area (float): площадь окружности
     """
+    if r < 0:
+        raise ValueError("Радиус окружности не может быть отрицательным")
     return math.pi * r * r
+
 
 def perimeter(r):
     """
@@ -22,4 +25,6 @@ def perimeter(r):
     Возвращаемое значение:
         perimeter (float): длина окружности
     """
+    if r < 0:
+        raise ValueError("Радиус окружности не может быть отрицательным")
     return 2 * math.pi * r
